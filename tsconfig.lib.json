@@ -3,8 +3,7 @@
   "compilerOptions": {
     "outDir": "out-tsc/lib",
     "declaration": true,
-    "declarationMap": true,
-    "inlineSources": true
+    "declarationMap": true
   },
   "files": [
     "src/public-api.ts"
