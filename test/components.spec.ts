@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID } from '@angular/core';
+import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   CrosslyBuyButtonComponent,
@@ -16,6 +16,29 @@ import {
 
 const PK = 'crossly_pk_test_fixture';
 const API = 'https://api.crossly.test/api';
+const INDEX = {
+  slug: 'crossly-50',
+  name: 'Crossly 50',
+  level: 104.2,
+  changeBps: 431,
+  points: [],
+  quality: 'A',
+  n: 50,
+  asOf: '2026-11-26',
+  insufficient: false,
+  href: 'https://crossly.net/vault/index/crossly-50',
+};
+const MARK = {
+  bookKey: 'var_1:nm:psa10',
+  name: 'Charizard',
+  label: 'PSA 10',
+  imageUrl: null,
+  mark: { cents: 125000, quality: 'B', asOf: '2026-11-26T00:00:00Z' },
+  trades30d: 4,
+  insufficient: false,
+  points: [],
+  href: 'https://crossly.net/vault/m/var_1',
+};
 const LISTING = {
   id: 'lst_1',
   title: "Levi's 501",
@@ -59,7 +82,7 @@ async function waitFor(assertion: () => void, timeout = 3000): Promise<void> {
     <crossly-ng-catalog
       [pk]="pk"
       [api]="api"
-      [limit]="limit"
+      [limit]="limit()"
       elementClass="shop"
       elementStyle="--crossly-accent: #ff5a5f"
       (loaded)="loaded.push($event)"
@@ -72,7 +95,7 @@ async function waitFor(assertion: () => void, timeout = 3000): Promise<void> {
 class CatalogHost {
   pk: string | undefined = PK;
   api = API;
-  limit = 3;
+  limit = signal(3);
   loaded: CatalogLoadedDetail[] = [];
   errors: ErrorDetail[] = [];
 }
@@ -142,8 +165,7 @@ describe('CrosslyCatalogComponent', () => {
     const fixture = TestBed.createComponent(CatalogHost);
     fixture.autoDetectChanges();
     await waitFor(() => expect(fixture.componentInstance.loaded).toHaveLength(1));
-    fixture.componentInstance.limit = 5;
-    fixture.changeDetectorRef.markForCheck();
+    fixture.componentInstance.limit.set(5);
     await fixture.whenStable();
     await waitFor(() => expect(fixture.componentInstance.loaded).toHaveLength(2));
     expect(fetchMock.mock.calls.at(-1)![0]).toBe(`${API}/embed/v1/catalog?limit=5`);
@@ -228,7 +250,7 @@ describe('CrosslyBuyButtonComponent', () => {
 describe('CrosslyPriceIndexComponent and CrosslyPriceMarkComponent', () => {
   it('load by slug and by book key (set as the `key` attribute), one request each', async () => {
     mockFetch((url) => ({
-      body: { data: url.includes('/vault/index/') ? { slug: 'crossly-50' } : { bookKey: 'var_1:nm:psa10' } },
+      body: { data: url.includes('/vault/index/') ? INDEX : MARK },
     }));
     const fixture = TestBed.createComponent(VaultHost);
     fixture.autoDetectChanges();
@@ -238,8 +260,8 @@ describe('CrosslyPriceIndexComponent and CrosslyPriceMarkComponent', () => {
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('crossly-mark')!.getAttribute('key')).toBe('var_1:nm:psa10');
-    expect(fixture.componentInstance.indexes[0]).toEqual({ index: { slug: 'crossly-50' } });
-    expect(fixture.componentInstance.marks[0]).toEqual({ mark: { bookKey: 'var_1:nm:psa10' } });
+    expect(fixture.componentInstance.indexes[0]).toEqual({ index: INDEX });
+    expect(fixture.componentInstance.marks[0]).toEqual({ mark: MARK });
     const urls = fetchMock.mock.calls.map((c) => c[0]).sort();
     expect(urls).toEqual([
       `${API}/embed/v1/vault/index/crossly-50?range=1y`,
