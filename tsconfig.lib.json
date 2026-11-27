@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/lib",
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": true
+  },
+  "files": [
+    "src/public-api.ts"
+  ],
+  "angularCompilerOptions": {
+    "compilationMode": "partial"
+  }
+}

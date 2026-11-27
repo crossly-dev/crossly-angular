@@ -1,0 +1,59 @@
+{
+  "name": "@crossly/angular",
+  "version": "0.1.0",
+  "description": "Angular standalone components for the Crossly embeddable storefront: catalog grid, buy button, Vault Markets index and mark. Typed inputs and outputs, SSR-safe, no CUSTOM_ELEMENTS_SCHEMA.",
+  "license": "MIT",
+  "author": "Crossly",
+  "homepage": "https://github.com/crossly-dev/crossly-angular#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crossly-dev/crossly-angular.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crossly-dev/crossly-angular/issues"
+  },
+  "keywords": [
+    "crossly",
+    "angular",
+    "standalone-components",
+    "storefront",
+    "embed",
+    "catalog",
+    "checkout",
+    "web-components",
+    "ecommerce"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json",
+    "typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@crossly/embed": "^0.1.0",
+    "tslib": "^2.3.0"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=20.0.0 <23.0.0",
+    "@angular/core": ">=20.0.0 <23.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-browser-dynamic": "^22.3.0",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.0.0",
+    "jest-environment-jsdom": "^30.0.0",
+    "jest-preset-angular": "^17.0.3",
+    "ng-packagr": "^22.3.0",
+    "rxjs": "^7.8.0",
+    "typescript": "~6.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
