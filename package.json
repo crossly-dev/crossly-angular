@@ -1,6 +1,6 @@
 {
   "name": "@crossly/angular",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Angular standalone components for the Crossly embeddable storefront: catalog grid, buy button, Vault Markets index and mark. Typed inputs and outputs, SSR-safe, no CUSTOM_ELEMENTS_SCHEMA.",
   "license": "MIT",
   "author": "Crossly",
