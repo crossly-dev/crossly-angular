@@ -216,6 +216,9 @@ states which embed range it was written against and installs it with itself. If 
 
 ## Links
 
+- [Create a free Crossly account](https://crossly.net/register)
+- [Embeds API reference](https://crossly.net/docs/ref-embeds)
+- [All Crossly developer tools](https://github.com/crossly-dev)
 - Crossly docs: https://crossly.net/docs
 - The elements: https://github.com/crossly-dev/crossly-embed
 - Other frameworks: [React](https://github.com/crossly-dev/crossly-react) · [Next.js](https://github.com/crossly-dev/crossly-next) ·
