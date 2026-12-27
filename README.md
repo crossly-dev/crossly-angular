@@ -31,7 +31,7 @@ Peers: `@angular/core` and `@angular/common` (20–22). `@crossly/embed` is inst
 
 ### Use it
 
-Mint a publishable key in **Crossly → Settings → Embeds**.
+Mint a publishable key in **Crossly → Settings → API & developers → Embed keys**.
 
 ```ts
 // app.config.ts
@@ -214,7 +214,7 @@ These come from `@crossly/embed` 0.1.0 and the live API:
   even if you call `preventDefault()`.
 - **`q` (text search).** For a fresh search, the API requires a proof-of-work header. The 0.1.0 element doesn't
   send one, so a `q` search surfaces as `(crosslyError)`.
-- **Origin allowlist.** If your key has an allowlist (Settings → Embeds), the page origin must be on it. That
+- **Origin allowlist.** If your key has an allowlist (Settings → API & developers → Embed keys), the page origin must be on it. That
   covers both the requests and the checkout `returnUrl`, which is always the current page.
 
 ## Why `@crossly/embed` is a dependency
