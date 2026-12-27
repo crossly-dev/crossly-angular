@@ -1,26 +1,26 @@
-# @crossly/angular
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">@crossly/angular</h1>
+<p align="center">Angular standalone components for the Crossly embeddable storefront: catalog, buy button and Vault Markets widgets for your reselling inventory.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-sdk.svg" alt="Official Crossly SDK" height="28"></a><br>
+  <a href="https://www.npmjs.com/package/@crossly/angular"><img src="https://img.shields.io/npm/v/@crossly/angular" alt="npm"></a>
+  <a href="https://www.npmjs.com/package/@crossly/angular"><img src="https://img.shields.io/npm/dm/@crossly/angular" alt="npm downloads"></a>
+  <a href="https://github.com/crossly-dev/crossly-angular/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-angular/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/crossly-angular#compatibility"><img src="https://img.shields.io/badge/angular-20%E2%80%9322-dd0031" alt="Angular 20-22"></a>
+  <a href="https://github.com/crossly-dev/crossly-angular/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-angular" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/ref-embeds">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![npm](https://img.shields.io/npm/v/@crossly/angular?color=10b981&label=npm)](https://www.npmjs.com/package/@crossly/angular)
-[![CI](https://github.com/crossly-dev/crossly-angular/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-angular/actions/workflows/ci.yml)
-[![Angular](https://img.shields.io/badge/angular-20%E2%80%9322-dd0031)](#compatibility)
-[![license](https://img.shields.io/github/license/crossly-dev/crossly-angular)](./LICENSE)
+## Quick start
 
-Angular standalone components for the [Crossly](https://crossly.net) embeddable storefront. Put your Crossly
-listings, a buy button and Vault Markets price widgets on your Angular site, with typed inputs and outputs.
-
-They wrap the custom elements from [`@crossly/embed`](https://github.com/crossly-dev/crossly-embed)
-(`<crossly-catalog>`, `<crossly-buy-button>`, `<crossly-index>`, `<crossly-mark>`). Every input, output and
-default below comes from that package's source.
-
-- **No `CUSTOM_ELEMENTS_SCHEMA`.** The custom elements are created inside the components, so your templates
-  only contain Angular components.
-- **SSR-safe.** Nothing runs on the server platform. Projected content is the fallback.
-- **One request per mount.** Every attribute is set before the element connects. (Angular applies template
-  bindings after it inserts an element, so a raw `<crossly-catalog [attr.pk]>` would fetch once per binding.)
-- **No payments on your page.** The buy button sends the buyer to a Crossly-hosted checkout.
-- **Public key only.** Uses a publishable key (`crossly_pk_live_…`). It is built to sit in page source.
-
-## Install
+### Install
 
 ```bash
 npm install @crossly/angular
@@ -29,7 +29,7 @@ npm install @crossly/angular
 Peers: `@angular/core` and `@angular/common` (20–22). `@crossly/embed` is installed with this package (see
 [Why `@crossly/embed` is a dependency](#why-crosslyembed-is-a-dependency)).
 
-## Quick start
+### Use it
 
 Mint a publishable key in **Crossly → Settings → Embeds**.
 
@@ -74,7 +74,24 @@ export class ShopComponent {
 ```
 
 `imports: [...CROSSLY_COMPONENTS]` imports all four. A complete standalone app is in
-[`examples/standalone`](./examples/standalone/main.ts).
+[`examples/standalone`](https://github.com/crossly-dev/crossly-angular/blob/main/examples/standalone/main.ts).
+
+## Overview
+
+Angular standalone components for the [Crossly](https://crossly.net) embeddable storefront. Put your Crossly
+listings, a buy button and Vault Markets price widgets on your Angular site, with typed inputs and outputs.
+
+They wrap the custom elements from [`@crossly/embed`](https://github.com/crossly-dev/crossly-embed)
+(`<crossly-catalog>`, `<crossly-buy-button>`, `<crossly-index>`, `<crossly-mark>`). Every input, output and
+default below comes from that package's source.
+
+- **No `CUSTOM_ELEMENTS_SCHEMA`.** The custom elements are created inside the components, so your templates
+  only contain Angular components.
+- **SSR-safe.** Nothing runs on the server platform. Projected content is the fallback.
+- **One request per mount.** Every attribute is set before the element connects. (Angular applies template
+  bindings after it inserts an element, so a raw `<crossly-catalog [attr.pk]>` would fetch once per binding.)
+- **No payments on your page.** The buy button sends the buyer to a Crossly-hosted checkout.
+- **Public key only.** Uses a publishable key (`crossly_pk_live_…`). It is built to sit in page source.
 
 ## Components
 
@@ -229,4 +246,14 @@ states which embed range it was written against and installs it with itself. If 
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/crossly-dev/crossly-angular/blob/main/LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
